@@ -1,5 +1,12 @@
 # Changelog
 
+# [3.8.0](https://github.com/MONEI/monei-node-sdk/compare/v3.7.0...v3.8.0) (2026-12-01)
+
+
+### Features
+
+* add the Saleor client to Connect ([#31](https://github.com/MONEI/monei-node-sdk/issues/31)) ([4e70a27](https://github.com/MONEI/monei-node-sdk/commit/4e70a27029a6f2f8b1e3e7203091f95466eea766))
+
 # [3.7.0](https://github.com/MONEI/monei-node-sdk/compare/v3.6.0...v3.7.0) (2026-11-27)
 
 
