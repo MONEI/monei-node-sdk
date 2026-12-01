@@ -40,6 +40,12 @@ const CLIENTS = {
     maxPrefix: 2,
     indexPhp: 0,
   },
+  saleor: {
+    name: "Saleor",
+    callbacks: [{ path: "/api/connect/callback", search: /^$/ }],
+    maxPrefix: 0,
+    indexPhp: 0,
+  },
 };
 
 export type ConnectClient = keyof typeof CLIENTS;
