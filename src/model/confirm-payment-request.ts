@@ -47,7 +47,7 @@ export interface ConfirmPaymentRequest {
    */
   paymentMethod?: ConfirmPaymentRequestPaymentMethod;
   /**
-   * If set to true a permanent token that represents a payment method used in the payment will be generated.
+   * If set to true a permanent token that represents a payment method used in the payment will be generated. Omit this field for UCP agent tokens. Setting it to `true` causes error `E232`.
    * @type {boolean}
    * @memberof ConfirmPaymentRequest
    */

@@ -15,9 +15,12 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { ApiException } from "./api-exception";
+// May contain unused imports in some cases
+// @ts-ignore
+import type { BadRequestErrorAllOf } from "./bad-request-error-all-of";
 
 /**
  * @type BadRequestError
  * @export
  */
-export type BadRequestError = ApiException;
+export type BadRequestError = ApiException & BadRequestErrorAllOf;

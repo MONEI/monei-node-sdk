@@ -43,6 +43,7 @@ For collecting customer and payment information in the browser, use [monei.js](h
       - [Features](#features)
       - [Integration Flow](#integration-flow)
   - [Webhooks](#webhooks)
+    - [Managing Webhook Endpoints](#managing-webhook-endpoints)
     - [Signature Verification](#signature-verification)
     - [Signing Secrets](#signing-secrets)
     - [Handling Payment Callbacks](#handling-payment-callbacks)
@@ -476,6 +477,25 @@ For more information about the hosted payment page, visit the [MONEI Hosted Paym
 ## Webhooks
 
 Webhooks can be configured in the [MONEI Dashboard → Settings → Webhooks](https://dashboard.monei.com/settings/webhooks).
+
+### Managing Webhook Endpoints
+
+Use `monei.webhooks` to create, list, update, and delete webhook endpoints. New endpoints are enabled by default. When you create an enabled endpoint, it must return a 2xx response to `webhook.test`. Save the `signingSecret` from the create response. MONEI returns it only once. See [Signing Secrets](#signing-secrets).
+
+```js
+import { Monei } from "@monei-js/node-sdk";
+
+const monei = new Monei("YOUR_API_KEY");
+
+const { id, signingSecret } = await monei.webhooks.create({
+  url: "https://example.com/webhook",
+  eventTypes: ["CHARGE_SUCCEEDED"],
+});
+
+const { items: webhooks } = await monei.webhooks.list();
+```
+
+Pass the endpoint ID to `monei.webhooks.update(id, { url, eventTypes, enabled })` with all three settings. Call `monei.webhooks.delete(id)` to stop delivery and remove the endpoint.
 
 ### Signature Verification
 

@@ -15,9 +15,12 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { ApiException } from "./api-exception";
+// May contain unused imports in some cases
+// @ts-ignore
+import type { ConflictErrorAllOf } from "./conflict-error-all-of";
 
 /**
  * @type ConflictError
  * @export
  */
-export type ConflictError = ApiException;
+export type ConflictError = ApiException & ConflictErrorAllOf;

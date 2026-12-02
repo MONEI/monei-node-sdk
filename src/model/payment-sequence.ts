@@ -17,7 +17,7 @@
 import type { PaymentSequenceRecurring } from "./payment-sequence-recurring";
 
 /**
- * This field needs to be sent in order to mark the beginning of a sequence of payments (recurring/subscriptions, installments, and so). Specific configurations can be set in the inside properties (`recurring`).
+ * This field needs to be sent in order to mark the beginning of a sequence of payments (recurring/subscriptions, installments, and so). Specific configurations can be set in the inside properties (`recurring`). Omit this field for UCP agent tokens. Including it causes error `E232`.
  * @export
  * @interface PaymentSequence
  */

@@ -15,9 +15,12 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { ApiException } from "./api-exception";
+// May contain unused imports in some cases
+// @ts-ignore
+import type { UnprocessableEntityErrorAllOf } from "./unprocessable-entity-error-all-of";
 
 /**
  * @type UnprocessableEntityError
  * @export
  */
-export type UnprocessableEntityError = ApiException;
+export type UnprocessableEntityError = ApiException & UnprocessableEntityErrorAllOf;

@@ -15,9 +15,12 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { ApiException } from "./api-exception";
+// May contain unused imports in some cases
+// @ts-ignore
+import type { NotFoundErrorAllOf } from "./not-found-error-all-of";
 
 /**
  * @type NotFoundError
  * @export
  */
-export type NotFoundError = ApiException;
+export type NotFoundError = ApiException & NotFoundErrorAllOf;
