@@ -15,9 +15,12 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { ApiException } from "./api-exception";
+// May contain unused imports in some cases
+// @ts-ignore
+import type { ServiceUnavailableErrorAllOf } from "./service-unavailable-error-all-of";
 
 /**
  * @type ServiceUnavailableError
  * @export
  */
-export type ServiceUnavailableError = ApiException;
+export type ServiceUnavailableError = ApiException & ServiceUnavailableErrorAllOf;

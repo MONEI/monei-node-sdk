@@ -25,4 +25,6 @@ export * from "./api/prices-api";
 export * from "./api/products-api";
 export * from "./api/subscriptions-api";
 export * from "./api/tax-rates-api";
+export * from "./api/ucpapi";
 export * from "./api/verification-of-payee-api";
+export * from "./api/webhooks-api";

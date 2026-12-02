@@ -13,6 +13,7 @@ import {
   ProductsApi,
   SubscriptionsApi,
   TaxRatesApi,
+  WebhooksApi,
   ApplePayCertificateApi,
 } from "./src";
 import { BASE_PATH } from "./src/base";
@@ -106,6 +107,8 @@ export class Monei {
   taxRates!: TaxRatesApi;
   /** API for managing checkout sessions */
   checkoutSessions!: CheckoutSessionsApi;
+  /** API for managing webhooks */
+  webhooks!: WebhooksApi;
   /** API for Apple Pay domain verification */
   applePayDomain!: ApplePayDomainApi;
   /** API for managing Apple Pay certificates */
@@ -162,6 +165,7 @@ export class Monei {
     this.prices = new PricesApi(config, BASE_PATH, this.client);
     this.taxRates = new TaxRatesApi(config, BASE_PATH, this.client);
     this.checkoutSessions = new CheckoutSessionsApi(config, BASE_PATH, this.client);
+    this.webhooks = new WebhooksApi(config, BASE_PATH, this.client);
     this.applePayDomain = new ApplePayDomainApi(config, BASE_PATH, this.client);
     this.applePayCertificate = new ApplePayCertificateApi(config, BASE_PATH, this.client);
     this.bizum = new BizumApi(config, BASE_PATH, this.client);

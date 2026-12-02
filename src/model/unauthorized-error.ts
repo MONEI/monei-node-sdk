@@ -15,9 +15,12 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { ApiException } from "./api-exception";
+// May contain unused imports in some cases
+// @ts-ignore
+import type { UnauthorizedErrorAllOf } from "./unauthorized-error-all-of";
 
 /**
  * @type UnauthorizedError
  * @export
  */
-export type UnauthorizedError = ApiException;
+export type UnauthorizedError = ApiException & UnauthorizedErrorAllOf;
