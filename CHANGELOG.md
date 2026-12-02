@@ -1,5 +1,12 @@
 # Changelog
 
+# [3.9.0](https://github.com/MONEI/monei-node-sdk/compare/v3.8.0...v3.9.0) (2026-12-02)
+
+
+### Features
+
+* add the Webhooks API ([#32](https://github.com/MONEI/monei-node-sdk/issues/32)) ([64bb71a](https://github.com/MONEI/monei-node-sdk/commit/64bb71a5d6ee07a6ff9568e5e4d4eb6e351fe707))
+
 # [3.8.0](https://github.com/MONEI/monei-node-sdk/compare/v3.7.0...v3.8.0) (2026-12-01)
 
 
