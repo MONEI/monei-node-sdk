@@ -1,5 +1,12 @@
 # Changelog
 
+# [3.10.0](https://github.com/MONEI/monei-node-sdk/compare/v3.9.0...v3.10.0) (2026-12-10)
+
+
+### Features
+
+* add the Holded client to Connect ([#33](https://github.com/MONEI/monei-node-sdk/issues/33)) ([0313b44](https://github.com/MONEI/monei-node-sdk/commit/0313b442e30b379b9e09e5b064d9a998a78dbc49))
+
 # [3.9.0](https://github.com/MONEI/monei-node-sdk/compare/v3.8.0...v3.9.0) (2026-12-02)
 
 
