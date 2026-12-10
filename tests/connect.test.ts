@@ -398,6 +398,7 @@ describe("Connect.callbackProblem", () => {
     ["sylius callback on a subdomain", "sylius", "https://api.shop.example/monei/connect"],
     ["sylius two prefix segments", "sylius", "https://shop.example/a/b/monei/connect"],
     ["saleor callback", "saleor", SALEOR],
+    ["self-hosted holded callback", "holded", SALEOR],
     [
       "a key name of 300 characters",
       "woocommerce",
@@ -427,6 +428,7 @@ describe("Connect.callbackProblem", () => {
     ],
     ["sylius query parameter", "sylius", "https://shop.example/monei/connect?x=1", "callbackPath"],
     ["saleor query parameter", "saleor", `${SALEOR}?x=1`, "callbackPath"],
+    ["holded query parameter", "holded", `${SALEOR}?x=1`, "callbackPath"],
     ["sylius trailing slash", "sylius", "https://shop.example/monei/connect/", "callbackPath"],
     [
       "sylius index.php prefix",

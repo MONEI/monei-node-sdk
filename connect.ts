@@ -46,6 +46,12 @@ const CLIENTS = {
     maxPrefix: 0,
     indexPhp: 0,
   },
+  holded: {
+    name: "Holded",
+    callbacks: [{ path: "/api/connect/callback", search: /^$/ }],
+    maxPrefix: 0,
+    indexPhp: 0,
+  },
 };
 
 export type ConnectClient = keyof typeof CLIENTS;
