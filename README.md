@@ -645,7 +645,7 @@ app.post("/checkout/callback", express.raw({ type: "application/json" }), (req, 
 
 ## Connect with MONEI
 
-Use `Connect` on your server to let a merchant authorize a shop integration and receive a scoped API key and its callback signing secret (`mksec_…`) for each mode. Supported clients are `woocommerce`, `prestashop`, `magento`, and `sylius`.
+Use `Connect` on your server to let a merchant authorize a shop integration and receive a scoped API key and its callback signing secret (`mksec_…`) for each mode. Supported clients are `woocommerce`, `prestashop`, `magento`, `sylius`, `saleor`, and `holded`.
 
 ```js
 import { Connect } from "@monei-js/node-sdk";
@@ -660,6 +660,8 @@ if (problem === null) {
   // Redirect the merchant to url.
 }
 ```
+
+`callbackProblem` returns `reservedHost` for every MONEI host, including a client's own MONEI-hosted callback such as `https://holded.monei.com/api/connect/callback`. The broker accepts that callback, so a MONEI-hosted integration skips `callbackProblem` and passes its configured callback to `Connect.start`.
 
 On callback, require the same authenticated session that started authorization and verify the returned state against the stored state before consuming it. Pass the callback code and the stored verifier and redirect URI to `await Connect.exchange(code, verifier, client, redirectUri)`. Each returned mode (`live` or `test`) contains `accountId`, `apiKey`, and `signingSecret`. Store those credentials securely. The response may contain only `errors`, with a refusal code per mode. A failed exchange throws `ConnectException` with an OAuth `code` and the HTTP `status` (zero when no complete response was received). A malformed answer, for example an empty key, or keys and an `errors` code for the same mode, throws `temporarily_unavailable`.
 

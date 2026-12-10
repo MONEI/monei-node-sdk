@@ -5,6 +5,7 @@ import { Connect, ConnectException, type ConnectClient } from "../index";
 const WOO_PATH = "/wp-admin/admin-post.php?action=monei_connect";
 const WOO = `https://shop.example${WOO_PATH}`;
 const SALEOR = "https://pay.example.com/api/connect/callback";
+const HOLDED = "https://holded.example.com/api/connect/callback";
 const LABEL = "a".repeat(63);
 // Split the fixture prefixes so secret scanners can distinguish them from credentials.
 const LIVE = {
@@ -398,6 +399,7 @@ describe("Connect.callbackProblem", () => {
     ["sylius callback on a subdomain", "sylius", "https://api.shop.example/monei/connect"],
     ["sylius two prefix segments", "sylius", "https://shop.example/a/b/monei/connect"],
     ["saleor callback", "saleor", SALEOR],
+    ["self-hosted holded callback", "holded", HOLDED],
     [
       "a key name of 300 characters",
       "woocommerce",
@@ -427,6 +429,13 @@ describe("Connect.callbackProblem", () => {
     ],
     ["sylius query parameter", "sylius", "https://shop.example/monei/connect?x=1", "callbackPath"],
     ["saleor query parameter", "saleor", `${SALEOR}?x=1`, "callbackPath"],
+    ["holded query parameter", "holded", `${HOLDED}?x=1`, "callbackPath"],
+    [
+      "holded under an install segment",
+      "holded",
+      "https://holded.example.com/a/api/connect/callback",
+      "callbackDepth",
+    ],
     ["sylius trailing slash", "sylius", "https://shop.example/monei/connect/", "callbackPath"],
     [
       "sylius index.php prefix",
