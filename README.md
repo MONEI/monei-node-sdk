@@ -645,7 +645,7 @@ app.post("/checkout/callback", express.raw({ type: "application/json" }), (req, 
 
 ## Connect with MONEI
 
-Use `Connect` on your server to let a merchant authorize a shop integration and receive a scoped API key and its callback signing secret (`mksec_…`) for each mode. Supported clients are `woocommerce`, `prestashop`, `magento`, and `sylius`.
+Use `Connect` on your server to let a merchant authorize a shop integration and receive a scoped API key and its callback signing secret (`mksec_…`) for each mode. Supported clients are `woocommerce`, `prestashop`, `magento`, `sylius`, `saleor`, and `holded`.
 
 ```js
 import { Connect } from "@monei-js/node-sdk";

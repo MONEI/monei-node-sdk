@@ -8,7 +8,9 @@ const EXCHANGE_TIMEOUT = 35_000;
 const TEMPORARILY_UNAVAILABLE = "temporarily_unavailable";
 const MODES = ["live", "test"] as const;
 
-// Callback rules from authorization-service/src/broker/integrations.ts.
+// Callback rules from authorization-service/src/broker/integrations.ts, without its `moneiHosts`
+// and demo-host exemptions: every MONEI host returns `reservedHost` here, and only the broker
+// accepts a MONEI-hosted callback such as https://holded.monei.com/api/connect/callback.
 const CLIENTS = {
   woocommerce: {
     name: "WooCommerce",
