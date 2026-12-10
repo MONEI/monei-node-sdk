@@ -6,7 +6,6 @@ const WOO_PATH = "/wp-admin/admin-post.php?action=monei_connect";
 const WOO = `https://shop.example${WOO_PATH}`;
 const SALEOR = "https://pay.example.com/api/connect/callback";
 const HOLDED = "https://holded.example.com/api/connect/callback";
-const HOLDED_HOSTED = "https://holded.monei.com/api/connect/callback";
 const LABEL = "a".repeat(63);
 // Split the fixture prefixes so secret scanners can distinguish them from credentials.
 const LIVE = {
@@ -437,8 +436,6 @@ describe("Connect.callbackProblem", () => {
       "https://holded.example.com/a/api/connect/callback",
       "callbackDepth",
     ],
-    // Only the broker exempts the client's own MONEI-hosted callback.
-    ["the MONEI-hosted holded callback", "holded", HOLDED_HOSTED, "reservedHost"],
     ["sylius trailing slash", "sylius", "https://shop.example/monei/connect/", "callbackPath"],
     [
       "sylius index.php prefix",

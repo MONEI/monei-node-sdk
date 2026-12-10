@@ -661,6 +661,8 @@ if (problem === null) {
 }
 ```
 
+`callbackProblem` returns `reservedHost` for every MONEI host, including a client's own MONEI-hosted callback such as `https://holded.monei.com/api/connect/callback`. The broker accepts that callback, so a MONEI-hosted integration skips `callbackProblem` and passes its configured callback to `Connect.start`.
+
 On callback, require the same authenticated session that started authorization and verify the returned state against the stored state before consuming it. Pass the callback code and the stored verifier and redirect URI to `await Connect.exchange(code, verifier, client, redirectUri)`. Each returned mode (`live` or `test`) contains `accountId`, `apiKey`, and `signingSecret`. Store those credentials securely. The response may contain only `errors`, with a refusal code per mode. A failed exchange throws `ConnectException` with an OAuth `code` and the HTTP `status` (zero when no complete response was received). A malformed answer, for example an empty key, or keys and an `errors` code for the same mode, throws `temporarily_unavailable`.
 
 `start` and `exchange` accept an optional broker base URL and default to `https://oauth.monei.com`. Use HTTPS for the token exchange. HTTP is supported on loopback hosts for local testing.
