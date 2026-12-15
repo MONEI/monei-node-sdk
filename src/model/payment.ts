@@ -32,6 +32,9 @@ import type { PaymentNextAction } from "./payment-next-action";
 import type { PaymentPaymentMethod } from "./payment-payment-method";
 // May contain unused imports in some cases
 // @ts-ignore
+import type { PaymentRetryAdvice } from "./payment-retry-advice";
+// May contain unused imports in some cases
+// @ts-ignore
 import type { PaymentSequence } from "./payment-sequence";
 // May contain unused imports in some cases
 // @ts-ignore
@@ -121,6 +124,18 @@ export interface Payment {
    * @memberof Payment
    */
   statusMessage?: string;
+  /**
+   *
+   * @type {PaymentRetryAdvice}
+   * @memberof Payment
+   */
+  retryAdvice?: PaymentRetryAdvice;
+  /**
+   * The earliest time at which you can charge the same card or account again. Measured in seconds since the Unix epoch. Present only when `retryAdvice` is `RETRY_LATER` and MONEI knows this time.
+   * @type {number}
+   * @memberof Payment
+   */
+  retryAfter?: number;
   /**
    * The [customer](https://docs.monei.com/apis/rest/customers-create/) this payment belongs to. Linking a payment to a customer saves its payment method under that customer and groups the buyer\'s payments together.  Not to be confused with `paymentMethod.trustly.customerId`, which is an identifier Trustly returns for its own account holder and is unrelated.
    * @type {string}

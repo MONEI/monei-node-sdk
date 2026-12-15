@@ -89,6 +89,7 @@ export * from "./payment-payment-method-sepa";
 export * from "./payment-payment-method-trustly";
 export * from "./payment-payment-methods";
 export * from "./payment-refund-reason";
+export * from "./payment-retry-advice";
 export * from "./payment-sequence";
 export * from "./payment-sequence-recurring";
 export * from "./payment-session-details";
