@@ -110,6 +110,7 @@ model/payment-payment-method-trustly.ts
 model/payment-payment-method.ts
 model/payment-payment-methods.ts
 model/payment-refund-reason.ts
+model/payment-retry-advice.ts
 model/payment-sequence-recurring.ts
 model/payment-sequence.ts
 model/payment-session-details.ts
