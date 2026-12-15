@@ -1,5 +1,12 @@
 # Changelog
 
+# [3.11.0](https://github.com/MONEI/monei-node-sdk/compare/v3.10.0...v3.11.0) (2026-12-15)
+
+
+### Features
+
+* add retryAdvice and retryAfter to Payment ([#34](https://github.com/MONEI/monei-node-sdk/issues/34)) ([d2176cd](https://github.com/MONEI/monei-node-sdk/commit/d2176cda312288efb8088f888447321865e6e604))
+
 # [3.10.0](https://github.com/MONEI/monei-node-sdk/compare/v3.9.0...v3.10.0) (2026-12-10)
 
 
