@@ -1,5 +1,12 @@
 # Changelog
 
+# [3.12.0](https://github.com/MONEI/monei-node-sdk/compare/v3.11.0...v3.12.0) (2026-12-15)
+
+
+### Features
+
+* add the CURRENCY_SELECT next action type ([#35](https://github.com/MONEI/monei-node-sdk/issues/35)) ([b8eeccd](https://github.com/MONEI/monei-node-sdk/commit/b8eeccd22f47fa84b2bbe946cbd982d6b4dd14f6))
+
 # [3.11.0](https://github.com/MONEI/monei-node-sdk/compare/v3.10.0...v3.11.0) (2026-12-15)
 
 
