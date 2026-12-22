@@ -1,5 +1,12 @@
 # Changelog
 
+# [3.13.0](https://github.com/MONEI/monei-node-sdk/compare/v3.12.0...v3.13.0) (2026-12-22)
+
+
+### Features
+
+* add the Cal.com client to Connect ([#36](https://github.com/MONEI/monei-node-sdk/issues/36)) ([18a2002](https://github.com/MONEI/monei-node-sdk/commit/18a200265e29754c47251b161d924b6071b6fed4))
+
 # [3.12.0](https://github.com/MONEI/monei-node-sdk/compare/v3.11.0...v3.12.0) (2026-12-15)
 
 
