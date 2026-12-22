@@ -6,6 +6,7 @@ const WOO_PATH = "/wp-admin/admin-post.php?action=monei_connect";
 const WOO = `https://shop.example${WOO_PATH}`;
 const SALEOR = "https://pay.example.com/api/connect/callback";
 const HOLDED = "https://holded.example.com/api/connect/callback";
+const CALCOM = "https://calcom.example.com/api/connect/callback";
 const LABEL = "a".repeat(63);
 // Split the fixture prefixes so secret scanners can distinguish them from credentials.
 const LIVE = {
@@ -400,6 +401,7 @@ describe("Connect.callbackProblem", () => {
     ["sylius two prefix segments", "sylius", "https://shop.example/a/b/monei/connect"],
     ["saleor callback", "saleor", SALEOR],
     ["self-hosted holded callback", "holded", HOLDED],
+    ["self-hosted calcom callback", "calcom", CALCOM],
     [
       "a key name of 300 characters",
       "woocommerce",
@@ -434,6 +436,13 @@ describe("Connect.callbackProblem", () => {
       "holded under an install segment",
       "holded",
       "https://holded.example.com/a/api/connect/callback",
+      "callbackDepth",
+    ],
+    ["calcom query parameter", "calcom", `${CALCOM}?x=1`, "callbackPath"],
+    [
+      "calcom under an install segment",
+      "calcom",
+      "https://calcom.example.com/a/api/connect/callback",
       "callbackDepth",
     ],
     ["sylius trailing slash", "sylius", "https://shop.example/monei/connect/", "callbackPath"],
