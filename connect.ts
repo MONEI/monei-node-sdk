@@ -10,7 +10,8 @@ const MODES = ["live", "test"] as const;
 
 // Callback rules from authorization-service/src/broker/integrations.ts, without its `moneiHosts`
 // and demo-host exemptions: every MONEI host returns `reservedHost` here, and only the broker
-// accepts a MONEI-hosted callback such as https://holded.monei.com/api/connect/callback.
+// accepts a MONEI-hosted callback such as https://holded.monei.com/api/connect/callback or
+// https://calcom.monei.com/api/connect/callback.
 const CLIENTS = {
   woocommerce: {
     name: "WooCommerce",
@@ -50,6 +51,12 @@ const CLIENTS = {
   },
   holded: {
     name: "Holded",
+    callbacks: [{ path: "/api/connect/callback", search: /^$/ }],
+    maxPrefix: 0,
+    indexPhp: 0,
+  },
+  calcom: {
+    name: "Cal.com",
     callbacks: [{ path: "/api/connect/callback", search: /^$/ }],
     maxPrefix: 0,
     indexPhp: 0,
