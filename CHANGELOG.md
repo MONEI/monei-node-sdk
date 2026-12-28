@@ -1,5 +1,12 @@
 # Changelog
 
+# [3.14.0](https://github.com/MONEI/monei-node-sdk/compare/v3.13.0...v3.14.0) (2026-12-28)
+
+
+### Features
+
+* add the Google Calendar client to Connect ([#38](https://github.com/MONEI/monei-node-sdk/issues/38)) ([58b3965](https://github.com/MONEI/monei-node-sdk/commit/58b3965664918935f889e1abdf52af325c1f9e32))
+
 # [3.13.0](https://github.com/MONEI/monei-node-sdk/compare/v3.12.0...v3.13.0) (2026-12-22)
 
 
