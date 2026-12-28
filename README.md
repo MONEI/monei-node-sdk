@@ -180,7 +180,7 @@ monei.payments
       },
     },
     completeUrl: "https://example.com/success",
-    cancelUrl: "https://example.com/failure",
+    failUrl: "https://example.com/failure",
     callbackUrl: "https://example.com/webhook",
   })
   .then((result) => {
@@ -440,7 +440,7 @@ monei.payments
     },
     callbackUrl: "https://example.com/checkout/callback", // For asynchronous notifications
     completeUrl: "https://example.com/checkout/complete", // Redirect after payment
-    cancelUrl: "https://example.com/checkout/cancel", // Redirect if customer cancels
+    cancelUrl: "https://example.com/checkout/cancel", // Redirect if the customer goes back without paying
   })
   .then((payment) => {
     // Redirect the customer to the payment page
@@ -465,8 +465,8 @@ The customer enters their payment information and completes any required verific
 
 4. **Customer is redirected back to your website**
 
-- If the customer completes the payment, they are redirected to the `completeUrl` with a `payment_id` query parameter
-- If the customer cancels, they are redirected to the `cancelUrl`
+- If the customer completes the payment, they are redirected to the `completeUrl` with the payment `id`, `status` and [other query parameters](https://docs.monei.com/integrations/use-prebuilt-payment-page/)
+- If the customer goes back to the shop without paying, they are redirected to the `cancelUrl`
 
 5. **Receive asynchronous notification**
 
