@@ -466,6 +466,7 @@ The customer enters their payment information and completes any required verific
 4. **Customer is redirected back to your website**
 
 - If the customer completes the payment, they are redirected to the `completeUrl` with the payment `id`, `status` and [other query parameters](https://docs.monei.com/integrations/use-prebuilt-payment-page/)
+- A failed payment also goes to the `completeUrl` when you set no `failUrl`
 - If the customer goes back to the shop without paying, they are redirected to the `cancelUrl`
 
 5. **Receive asynchronous notification**
