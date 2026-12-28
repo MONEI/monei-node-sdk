@@ -1,5 +1,7 @@
 # Changelog
 
+## [3.14.1](https://github.com/MONEI/monei-node-sdk/compare/v3.14.0...v3.14.1) (2026-12-28)
+
 # [3.14.0](https://github.com/MONEI/monei-node-sdk/compare/v3.13.0...v3.14.0) (2026-12-28)
 
 
