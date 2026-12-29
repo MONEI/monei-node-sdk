@@ -43,33 +43,15 @@ const CLIENTS = {
     maxPrefix: 2,
     indexPhp: 0,
   },
-  saleor: {
-    name: "Saleor",
-    callbacks: [{ path: "/api/connect/callback", search: /^$/ }],
-    maxPrefix: 0,
-    indexPhp: 0,
-  },
-  holded: {
-    name: "Holded",
-    callbacks: [{ path: "/api/connect/callback", search: /^$/ }],
-    maxPrefix: 0,
-    indexPhp: 0,
-  },
-  calcom: {
-    name: "Cal.com",
-    callbacks: [{ path: "/api/connect/callback", search: /^$/ }],
-    maxPrefix: 0,
-    indexPhp: 0,
-  },
-  googlecalendar: {
-    name: "Google Calendar",
-    callbacks: [{ path: "/api/connect/callback", search: /^$/ }],
-    maxPrefix: 0,
-    indexPhp: 0,
-  },
 };
 
-export type ConnectClient = keyof typeof CLIENTS;
+// MONEI hosts the apps of these clients, and the broker accepts their callbacks on MONEI hosts only.
+const HOSTED_CLIENTS = ["saleor", "holded", "calcom", "googlecalendar"] as const;
+
+export type ConnectClient = keyof typeof CLIENTS | (typeof HOSTED_CLIENTS)[number];
+
+const isHostedClient = (client: ConnectClient): client is (typeof HOSTED_CLIENTS)[number] =>
+  (HOSTED_CLIENTS as readonly string[]).includes(client);
 
 const FORBIDDEN_URI_CHARACTERS = /[\p{Cc}\p{Cf}\p{Z}\s\\]/u;
 const CURSOR_CALLBACK = "cursor://anysphere.cursor-mcp/oauth/callback";
@@ -291,10 +273,10 @@ export class Connect {
 
   /** Check the canonical redirect URI against the broker's local rules. */
   static callbackProblem(client: ConnectClient, redirectUri: string): string | null {
-    if (!Object.prototype.hasOwnProperty.call(CLIENTS, client)) {
+    const isHosted = isHostedClient(client);
+    if (!isHosted && !Object.prototype.hasOwnProperty.call(CLIENTS, client)) {
       throw new TypeError(`Unknown client: ${client}`);
     }
-    const { name, callbacks, maxPrefix, indexPhp } = CLIENTS[client];
     if (redirectUri.length > 512) return "length";
     if (FORBIDDEN_URI_CHARACTERS.test(redirectUri)) return "character";
 
@@ -306,7 +288,9 @@ export class Connect {
     }
     const problem = redirectUriProblem(redirectUri, url);
     if (problem) return problem;
+    if (isHosted) return "clientHost";
 
+    const { name, callbacks, maxPrefix, indexPhp } = CLIENTS[client];
     const { hostname, protocol, pathname, search, host } = url;
     if (protocol !== "https:") return "notHttps";
     if (url.port === "0") return "port";
