@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.14.2](https://github.com/MONEI/monei-node-sdk/compare/v3.14.1...v3.14.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* refuse Connect callbacks of the MONEI-hosted apps on other hosts ([#40](https://github.com/MONEI/monei-node-sdk/issues/40)) ([1d0284c](https://github.com/MONEI/monei-node-sdk/commit/1d0284c5689cfec72505c96b66b4480a5de1df72))
+
 ## [3.14.1](https://github.com/MONEI/monei-node-sdk/compare/v3.14.0...v3.14.1) (2026-12-28)
 
 # [3.14.0](https://github.com/MONEI/monei-node-sdk/compare/v3.13.0...v3.14.0) (2026-12-28)
