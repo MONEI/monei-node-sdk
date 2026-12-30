@@ -70,7 +70,7 @@ const VERIFIED_CALLBACKS = [
 const HOST_LABEL = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
 const MONEI_EXEMPT_SUFFIX = ".monei-dev-tunnel.com";
 
-type ConnectMode = (typeof MODES)[number];
+export type ConnectMode = (typeof MODES)[number];
 
 type ConnectCredentials = {
   accountId: string;

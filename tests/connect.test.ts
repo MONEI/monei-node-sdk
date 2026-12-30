@@ -63,6 +63,11 @@ describe("Connect.start", () => {
     expect(new URL(url).searchParams.get("mode")).toBe("test");
   });
 
+  test("sends an empty mode so an unset variable is refused instead of read as both modes", () => {
+    const { url } = Connect.start("woocommerce", WOO, undefined, { mode: "" as never });
+    expect(new URL(url).searchParams.get("mode")).toBe("");
+  });
+
   test("generates a fresh 32-byte state and a fresh 64-character verifier for each flow", () => {
     const first = Connect.start("woocommerce", WOO);
     const second = Connect.start("woocommerce", WOO);

@@ -664,7 +664,7 @@ if (problem === null) {
 
 `callbackProblem` returns `reservedHost` for every MONEI host, including a client's own MONEI-hosted callback such as `https://holded.monei.com/api/connect/callback`. The broker accepts that callback, so a MONEI-hosted integration skips `callbackProblem` and passes its configured callback to `Connect.start`. MONEI hosts the `saleor`, `holded`, `calcom`, and `googlecalendar` apps: on any other host, `callbackProblem` returns `clientHost` and the broker refuses the callback. Use a manual API key there.
 
-If your integration uses only one mode, pass `mode` (`live` or `test`) to ask for the key of that mode only. Without it, the merchant's account can get a key for each mode.
+If your integration uses only one mode, pass `mode` (`live` or `test`) to ask for the key of that mode only. Without it, the merchant's account can get a key for each mode. With `live`, the merchant can only pick an account that MONEI has approved.
 
 ```js
 const { url, state, verifier } = Connect.start(client, redirectUri, undefined, { mode: "test" });
