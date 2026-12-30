@@ -188,7 +188,7 @@ const isMoneiLike = (hostname: string) =>
 export class Connect {
   /**
    * Create an authorization URL and the state and verifier to keep for the callback.
-   * With `mode`, MONEI asks the merchant for the key of that mode only.
+   * With `mode`, the merchant approves a key for that mode only.
    */
   static start(
     client: ConnectClient,
