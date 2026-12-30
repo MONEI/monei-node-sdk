@@ -70,7 +70,7 @@ const VERIFIED_CALLBACKS = [
 const HOST_LABEL = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
 const MONEI_EXEMPT_SUFFIX = ".monei-dev-tunnel.com";
 
-type ConnectMode = (typeof MODES)[number];
+export type ConnectMode = (typeof MODES)[number];
 
 type ConnectCredentials = {
   accountId: string;
@@ -186,8 +186,16 @@ const isMoneiLike = (hostname: string) =>
   hostname.split(/[.-]/).some((part) => part.startsWith("monei") || part.endsWith("monei"));
 
 export class Connect {
-  /** Create an authorization URL and the state and verifier to keep for the callback. */
-  static start(client: ConnectClient, redirectUri: string, baseUrl = BASE_URL) {
+  /**
+   * Create an authorization URL and the state and verifier to keep for the callback.
+   * With `mode`, the merchant approves a key for that mode only.
+   */
+  static start(
+    client: ConnectClient,
+    redirectUri: string,
+    baseUrl = BASE_URL,
+    { mode }: { mode?: ConnectMode } = {},
+  ) {
     const state = base64Url(randomBytes(32));
     const verifier = base64Url(randomBytes(48));
     const query = new URLSearchParams({
@@ -197,6 +205,8 @@ export class Connect {
       code_challenge: Connect.codeChallenge(verifier),
       code_challenge_method: "S256",
     });
+    // An empty value is sent too: the broker refuses it, but without the parameter it offers both modes.
+    if (mode !== undefined) query.set("mode", mode);
     return { url: `${endpoint(baseUrl, "authorize")}?${query}`, state, verifier };
   }
 
