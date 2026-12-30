@@ -58,6 +58,11 @@ describe("Connect.start", () => {
     expect(url).toMatch(/^https:\/\/oauth\.example\/integrations\/authorize\?/);
   });
 
+  test("sends the requested mode so the broker offers only its key", () => {
+    const { url } = Connect.start("woocommerce", WOO, undefined, { mode: "test" });
+    expect(new URL(url).searchParams.get("mode")).toBe("test");
+  });
+
   test("generates a fresh 32-byte state and a fresh 64-character verifier for each flow", () => {
     const first = Connect.start("woocommerce", WOO);
     const second = Connect.start("woocommerce", WOO);
