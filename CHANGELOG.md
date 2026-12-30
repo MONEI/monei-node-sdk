@@ -1,5 +1,12 @@
 # Changelog
 
+# [3.15.0](https://github.com/MONEI/monei-node-sdk/compare/v3.14.2...v3.15.0) (2026-12-30)
+
+
+### Features
+
+* ask for the key of one mode in Connect.start ([#41](https://github.com/MONEI/monei-node-sdk/issues/41)) ([36ed951](https://github.com/MONEI/monei-node-sdk/commit/36ed951de2be1c622f8e9b4224245acfa7a35a01))
+
 ## [3.14.2](https://github.com/MONEI/monei-node-sdk/compare/v3.14.1...v3.14.2) (2026-12-29)
 
 
